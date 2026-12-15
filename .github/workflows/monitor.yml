@@ -1,29 +1,36 @@
 name: 시대인재 모집 감시
 
+# 작동 방식
+#  - 한 번 실행되면 약 5시간 반 동안 5분마다 점검(loop)하고,
+#    끝날 때 스스로 다음 실행을 이어 붙입니다 → 쉬지 않고 계속 감시.
+#  - GitHub 예약(schedule)은 예비용: 혹시 이어 붙이기가 끊겼을 때 다시 살립니다.
+#    (이미 돌고 있는 감시가 있으면 새 실행은 바로 끝납니다)
+
 on:
   schedule:
-    - cron: "3-58/5 * * * *"   # 5분마다 (정각 혼잡 피해 3,8,13…분) (GitHub 사정에 따라 몇 분씩 늦어질 수 있음)
+    - cron: "3 * * * *"   # 예비용 (매시 3분)
   workflow_dispatch:
     inputs:
       mode:
         description: "실행 방식"
         type: choice
-        default: check
-        options: [check, test, daily]
+        default: loop
+        options: [loop, check, test, daily]
 
 permissions:
   contents: write   # state/state.json 저장
-  actions: read     # 일일 보고의 점검 횟수 집계
+  actions: write    # 다음 감시 실행 이어 붙이기
   issues: write     # 알림 이슈 생성 → Claude가 카카오톡으로 전송
 
-concurrency:
-  group: sdij-monitor
-  cancel-in-progress: false
-
 jobs:
-  check:
+  monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
+    env:
+      TZ: Asia/Seoul
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ inputs.mode || 'loop' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,25 +41,70 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: 점검
-        env:
-          TZ: Asia/Seoul
-          GITHUB_TOKEN: ${{ github.token }}
+      - name: 중복 감시 확인
+        id: guard
+        if: env.MODE == 'loop'
         run: |
-          case "${{ inputs.mode }}" in
+          # 앞 실행이 끝나는 중일 수 있어 3분 동안 지켜봄. 계속 다른 감시가 돌고 있으면 이번 실행은 종료.
+          for i in 1 2 3 4 5 6; do
+            others=$(gh run list -R "$GITHUB_REPOSITORY" -w monitor.yml -s in_progress \
+                     --json databaseId -q ".[] | select(.databaseId != $GITHUB_RUN_ID) | .databaseId" || true)
+            if [ -z "$others" ]; then echo "run=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 30
+          done
+          echo "이미 감시 중인 실행이 있어 종료합니다: $others"
+          echo "run=no" >> "$GITHUB_OUTPUT"
+
+      - name: 5분마다 점검 (약 5시간 반)
+        id: loop
+        if: env.MODE == 'loop' && steps.guard.outputs.run == 'yes'
+        run: |
+          git config user.name "sdij-monitor-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          save() {
+            git add state/state.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "상태 갱신 $(date '+%m/%d %H:%M')"
+              git pull -q --rebase -X theirs || true
+              git push -q || true
+            fi
+          }
+          end=$(( $(date +%s) + 330*60 ))
+          i=0
+          while :; do
+            python monitor.py || echo "⚠️ 점검 오류 (다음 회차에 다시 시도)"
+            i=$((i+1))
+            # 변경·알림이 있었거나 1시간마다 저장
+            if git diff --quiet -- state/state.json; then :; elif [ $((i % 12)) -eq 0 ] || \
+               git diff -U0 -- state/state.json | grep -E '^[+-] ' | grep -vqE '"(n|date)":'; then
+              save
+            fi
+            [ "$(date +%s)" -ge "$end" ] && break
+            sleep $(( 300 - $(date +%s) % 300 ))
+          done
+          save
+
+      - name: 다음 감시 이어 붙이기
+        if: always() && env.MODE == 'loop' && steps.guard.outputs.run == 'yes'
+        run: gh workflow run monitor.yml -R "$GITHUB_REPOSITORY" --ref main -f mode=loop
+
+      - name: 1회 점검 / 테스트 / 일일보고
+        if: env.MODE != 'loop'
+        run: |
+          case "$MODE" in
             test)  python monitor.py --test ;;
             daily) python monitor.py --daily ;;
             *)     python monitor.py ;;
           esac
 
-      - name: 상태 저장
-        if: always()
+      - name: 상태 저장 (1회 실행)
+        if: always() && env.MODE != 'loop'
         run: |
           git config user.name "sdij-monitor-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/state.json
           if ! git diff --cached --quiet; then
-            git commit -m "상태 갱신 $(TZ=Asia/Seoul date '+%m/%d %H:%M')"
+            git commit -m "상태 갱신 $(date '+%m/%d %H:%M')"
             git pull --rebase -X theirs || true
             git push
           fi

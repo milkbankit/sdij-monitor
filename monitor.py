@@ -190,23 +190,6 @@ def save_state(state: dict) -> None:
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def count_runs_today() -> str:
-    """GitHub Actions에서 오늘 실행된 점검 횟수 (로컬 실행이면 '-')."""
-    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
-    if not repo or not token:
-        return "-"
-    start = datetime.now(KST).replace(hour=0, minute=0, second=0, microsecond=0)
-    try:
-        r = requests.get(
-            f"https://api.github.com/repos/{repo}/actions/workflows/monitor.yml/runs",
-            params={"created": f">={start.isoformat()}", "per_page": 1},
-            headers={"Authorization": f"Bearer {token}"}, timeout=20)
-        r.raise_for_status()
-        return f"{r.json().get('total_count', '?')}회"
-    except Exception:  # noqa: BLE001
-        return "?"
-
-
 def popup_summary(state: dict) -> list[str]:
     lines = state.get("snapshots", {}).get("popups", {}).get("lines", [])
     seen, out = set(), []
@@ -244,6 +227,12 @@ def main() -> int:
     state.setdefault("events", [])
     snaps, errors = collect()
 
+    cnt = state.get("check_count", {})
+    if cnt.get("date") != today:
+        cnt = {"date": today, "n": 0}
+    cnt["n"] += 1
+    state["check_count"] = cnt
+
     changed_keys = []
     for key, snap in snaps.items():
         old = state["snapshots"].get(key)
@@ -272,7 +261,7 @@ def main() -> int:
         important = [e for e in todays if e["important"]]
         lines = [f"📋 시대인재 일일 보고 ({now.strftime('%m/%d')})",
                  f"오늘 변경: {len(todays)}건" + (f" (🚨중요 {len(important)}건)" if important else ""),
-                 f"오늘 점검 횟수: {count_runs_today()}",
+                 f"오늘 점검 횟수: {state['check_count']['n']}회",
                  "점검 상태: " + ("정상 ✅" if not errors else f"일부 실패 ⚠️ {', '.join(errors)}")]
         for e in todays[-5:]:
             lines.append(f"· {e['time'][11:16]} {e['what']}")
