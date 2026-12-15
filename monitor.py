@@ -268,7 +268,8 @@ def main() -> int:
         lines.append("현재 팝업:")
         lines += popup_summary(state)
         notify("\n".join(lines))
-        state["last_daily_report"] = today
+        if not args.daily:  # 손으로 돌린 보고는 오후 5시 정기 보고를 대신하지 않음
+            state["last_daily_report"] = today
 
     if errors:
         print("점검 실패 항목:", json.dumps(errors, ensure_ascii=False, indent=1))
