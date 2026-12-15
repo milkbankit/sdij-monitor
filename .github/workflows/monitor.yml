@@ -1,0 +1,61 @@
+name: 시대인재 모집 감시
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # 5분마다 (GitHub 사정에 따라 몇 분씩 늦어질 수 있음)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "실행 방식"
+        type: choice
+        default: check
+        options: [check, test, daily]
+
+permissions:
+  contents: write   # state/state.json 저장
+  actions: read     # 일일 보고의 점검 횟수 집계
+
+concurrency:
+  group: sdij-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 점검
+        env:
+          TZ: Asia/Seoul
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          case "${{ inputs.mode }}" in
+            test)  python monitor.py --test ;;
+            daily) python monitor.py --daily ;;
+            *)     python monitor.py ;;
+          esac
+
+      - name: 상태 저장
+        if: always()
+        run: |
+          git config user.name "sdij-monitor-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "상태 갱신 $(TZ=Asia/Seoul date '+%m/%d %H:%M')"
+            git pull --rebase -X theirs || true
+            git push
+          fi
