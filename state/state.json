@@ -3,15 +3,22 @@
   "popups": {
    "title": "팝업(PC·모바일)",
    "url": "https://www.sdij.com/sdn/",
-   "hash": "fa8208c1232b6a9decaf6f3753416b77f27940c6ffefb8a54de6cf71e52ce79a",
+   "hash": "0c4f75cd17d7211c5e3eb2ceb88e7ef10b1c7ce82280deb07ab1e0a32921df3a",
    "lines": [
     "[대치] 2027 시대인재 고3 시간표 | PC=popup_PC_6.png | 모바일=popup_M_7.png | 링크=https://www.sdij.com/schd?campus=101&amp;stuCd=A10018",
+    "[대치] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
     "[분당] 2027 시대인재 고3 시간표 | PC=popup_PC_6.png | 모바일=popup_M_7.png | 링크=https://www.sdij.com/schd?campus=101&amp;stuCd=A10018",
+    "[분당] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
     "[목동] 2027 시대인재 고3 시간표 | PC=popup_PC_6.png | 모바일=popup_M_7.png | 링크=https://www.sdij.com/schd?campus=101&amp;stuCd=A10018",
+    "[목동] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
     "[재종 대치·목동] 2027 시대인재N 윈터스쿨 모집요강 | PC=popup_PC_2.png | 모바일=popup_M_2.png | 링크=https://sdn.sdij.com",
+    "[재종 대치·목동] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
     "[재종 기숙] 2027 시대인재N 윈터스쿨 모집요강 | PC=popup_PC_2.png | 모바일=popup_M_2.png | 링크=https://sdn.sdij.com",
+    "[재종 기숙] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
     "[반포] 2027 시대인재 고3 시간표 | PC=popup_PC_6.png | 모바일=popup_M_7.png | 링크=https://www.sdij.com/schd?campus=101&amp;stuCd=A10018",
-    "[대전] 2027 시대인재 고3 시간표 | PC=popup_PC_6.png | 모바일=popup_M_7.png | 링크=https://www.sdij.com/schd?campus=101&amp;stuCd=A10018"
+    "[반포] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
+    "[대전] 2027 시대인재 고3 시간표 | PC=popup_PC_6.png | 모바일=popup_M_7.png | 링크=https://www.sdij.com/schd?campus=101&amp;stuCd=A10018",
+    "[대전] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None"
    ]
   },
   "notices": {
@@ -2322,10 +2329,25 @@
    ]
   }
  },
- "events": [],
+ "events": [
+  {
+   "time": "2026-12-15T17:55+09:00",
+   "what": "팝업(PC·모바일)",
+   "important": true,
+   "added": [
+    "[대치] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
+    "[분당] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
+    "[목동] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
+    "[재종 대치·목동] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
+    "[재종 기숙] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
+    "[반포] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None",
+    "[대전] 2026 수능 만점자 | PC=PC_만점자_3.png | 모바일=M_만점자_4.png | 링크=None"
+   ]
+  }
+ ],
  "last_daily_report": "2026-12-15",
  "check_count": {
   "date": "2026-12-15",
-  "n": 13
+  "n": 17
  }
 }
