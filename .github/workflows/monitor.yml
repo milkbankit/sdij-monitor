@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write   # state/state.json 저장
   actions: read     # 일일 보고의 점검 횟수 집계
+  issues: write     # 알림 이슈 생성 → Claude가 카카오톡으로 전송
 
 concurrency:
   group: sdij-monitor
@@ -36,10 +37,6 @@ jobs:
       - name: 점검
         env:
           TZ: Asia/Seoul
-          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
-          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
-          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
-          GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           case "${{ inputs.mode }}" in

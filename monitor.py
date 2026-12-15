@@ -4,9 +4,9 @@
   python monitor.py              # 점검 1회 (GitHub Actions가 5분마다 실행)
   python monitor.py --dry-run    # 카톡을 보내지 않고 화면에만 출력
   python monitor.py --test       # 카톡 테스트 메시지 1통 발송
+
+알림 경로: GitHub 이슈(라벨 kakao) 생성 → Claude 클라우드 예약 작업 → 카카오톡 MCP(나와의 채팅)
   python monitor.py --daily      # 시간과 관계없이 일일 보고를 지금 발송
-  python monitor.py --local      # PC용(Claude 예약 작업): 카톡 없이 별도 기록으로 점검,
-                                 #   변경이 있으면 "ALERT:" 로 시작하는 줄을 출력
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
-from kakao import Kakao
+import notifier
 
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent
@@ -179,11 +179,6 @@ def build_change_message(key: str, snap: dict, added: list[str], removed: list[s
 
 
 # ───────────────────────── 상태 ─────────────────────────
-def use_local_state() -> None:
-    global STATE_FILE
-    STATE_FILE = ROOT / "state" / "state_local.json"
-
-
 def load_state() -> dict:
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text(encoding="utf-8"))
@@ -230,13 +225,8 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--daily", action="store_true")
-    ap.add_argument("--local", action="store_true")
     args = ap.parse_args()
-    if args.local:
-        use_local_state()
-        args.dry_run = True  # 카톡은 GitHub 쪽이 담당
 
-    kakao = Kakao()
     outbox: list[tuple[str, str]] = []  # (메시지, 링크)
 
     def notify(text: str, url: str = LINK_SDN) -> None:
@@ -244,7 +234,7 @@ def main() -> int:
 
     if args.test:
         notify("✅ 시대인재 모집 알림 테스트 메시지입니다.\n이 메시지가 보이면 카톡 연결 성공!")
-        return flush(outbox, kakao, args.dry_run)
+        return flush(outbox, args.dry_run)
 
     now = datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
@@ -277,16 +267,6 @@ def main() -> int:
                + "\n".join(popup_summary(state)) + "\n5분마다 점검, 매일 오후 5시 보고")
 
     # 일일 보고 (오후 5시 이후 첫 실행 때 1회)
-    if args.local:
-        for text, _ in outbox:
-            print("ALERT: " + text.replace("\n", " / "))
-        if not outbox:
-            print("NO_CHANGE")
-        if errors:
-            print("ERRORS: " + "; ".join(f"{k}={v}" for k, v in errors.items()))
-        save_state(state)
-        return 0
-
     if args.daily or (now.hour >= DAILY_REPORT_HOUR and state.get("last_daily_report") != today):
         todays = [e for e in state["events"] if e["time"].startswith(today)]
         important = [e for e in todays if e["important"]]
@@ -298,7 +278,6 @@ def main() -> int:
             lines.append(f"· {e['time'][11:16]} {e['what']}")
         lines.append("현재 팝업:")
         lines += popup_summary(state)
-        lines += kakao.notes
         notify("\n".join(lines))
         state["last_daily_report"] = today
 
@@ -306,7 +285,7 @@ def main() -> int:
         print("점검 실패 항목:", json.dumps(errors, ensure_ascii=False, indent=1))
     print(f"[{now:%Y-%m-%d %H:%M}] 점검 {len(snaps)}개 성공, 실패 {len(errors)}개, 변경 {len(changed_keys)}개")
 
-    rc = flush(outbox, kakao, args.dry_run)
+    rc = flush(outbox, args.dry_run)
     if not args.dry_run and rc == 0:
         save_state(state)  # 알림을 보낸 뒤에만 저장 → 전송 실패 시 다음 회차에 다시 알림
     elif args.dry_run:
@@ -316,24 +295,27 @@ def main() -> int:
     return rc
 
 
-def flush(outbox: list[tuple[str, str]], kakao: Kakao, dry_run: bool) -> int:
-    for text, url in outbox:
+def flush(outbox: list[tuple[str, str]], dry_run: bool) -> int:
+    if not outbox:
+        return 0
+    messages = [text for text, _ in outbox]
+    for text in messages:
         print("─" * 40 + "\n" + text)
-        if dry_run:
-            continue
-        if not kakao.configured:
-            print("⚠️ 카카오 설정(KAKAO_REST_API_KEY, KAKAO_REFRESH_TOKEN)이 없어 출력만 했습니다.")
-            continue
-        try:
-            kakao.send(text, url)
-        except Exception as e:  # noqa: BLE001
-            print(f"❌ 카톡 전송 실패: {e}", file=sys.stderr)
-            return 2
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary and outbox:
+    if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            for text, _ in outbox:
+            for text in messages:
                 f.write("```\n" + text + "\n```\n")
+    if dry_run:
+        return 0
+    if not notifier.configured():
+        print("⚠️ GitHub Actions 밖이라 카톡 전송은 건너뜀 (화면 출력만)")
+        return 0
+    try:
+        print("📨 카톡 전송 요청:", notifier.send(messages))
+    except Exception as e:  # noqa: BLE001
+        print(f"❌ 알림 이슈 생성 실패: {e}", file=sys.stderr)
+        return 2
     return 0
 
 
