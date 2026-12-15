@@ -5,6 +5,8 @@
   python monitor.py --dry-run    # 카톡을 보내지 않고 화면에만 출력
   python monitor.py --test       # 카톡 테스트 메시지 1통 발송
   python monitor.py --daily      # 시간과 관계없이 일일 보고를 지금 발송
+  python monitor.py --local      # PC용(Claude 예약 작업): 카톡 없이 별도 기록으로 점검,
+                                 #   변경이 있으면 "ALERT:" 로 시작하는 줄을 출력
 """
 from __future__ import annotations
 
@@ -177,6 +179,11 @@ def build_change_message(key: str, snap: dict, added: list[str], removed: list[s
 
 
 # ───────────────────────── 상태 ─────────────────────────
+def use_local_state() -> None:
+    global STATE_FILE
+    STATE_FILE = ROOT / "state" / "state_local.json"
+
+
 def load_state() -> dict:
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text(encoding="utf-8"))
@@ -223,7 +230,11 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--daily", action="store_true")
+    ap.add_argument("--local", action="store_true")
     args = ap.parse_args()
+    if args.local:
+        use_local_state()
+        args.dry_run = True  # 카톡은 GitHub 쪽이 담당
 
     kakao = Kakao()
     outbox: list[tuple[str, str]] = []  # (메시지, 링크)
@@ -266,6 +277,16 @@ def main() -> int:
                + "\n".join(popup_summary(state)) + "\n5분마다 점검, 매일 오후 5시 보고")
 
     # 일일 보고 (오후 5시 이후 첫 실행 때 1회)
+    if args.local:
+        for text, _ in outbox:
+            print("ALERT: " + text.replace("\n", " / "))
+        if not outbox:
+            print("NO_CHANGE")
+        if errors:
+            print("ERRORS: " + "; ".join(f"{k}={v}" for k, v in errors.items()))
+        save_state(state)
+        return 0
+
     if args.daily or (now.hour >= DAILY_REPORT_HOUR and state.get("last_daily_report") != today):
         todays = [e for e in state["events"] if e["time"].startswith(today)]
         important = [e for e in todays if e["important"]]
