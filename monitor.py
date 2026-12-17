@@ -1,7 +1,7 @@
 """시대인재 재수종합반(시대인재N) 모집 공지·팝업 감시.
 
 사용법
-  python monitor.py              # 점검 1회 (GitHub Actions가 5분마다 실행)
+  python monitor.py              # 점검 1회 (GitHub Actions가 10분마다 실행)
   python monitor.py --dry-run    # 카톡을 보내지 않고 화면에만 출력
   python monitor.py --test       # 카톡 테스트 메시지 1통 발송
 
@@ -28,7 +28,7 @@ import notifier
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / "state" / "state.json"
-DAILY_REPORT_HOUR = 17  # 오후 5시
+DAILY_REPORT_TIME = (17, 30)  # 오후 5시 30분
 
 API = "https://user-api.sdij.com/v1"
 IMG = "https://file.sdij.com/sdij/banner/"
@@ -49,7 +49,10 @@ PAGES = {
 MENU_CAMPUSES = {"101": "대치", "103": "재종 대치·목동", "108": "재종 기숙"}
 
 KEYWORDS = ["종합반", "재수", "재종", "N수", "n수", "시대인재N", "시대N", "반수",
-            "모집", "원서", "접수", "신청", "입학", "2028"]
+            "모집", "원서", "접수", "신청", "입학", "2028",
+            "정규반", "조기선발", "설명회"]
+# 이 단어가 화면·팝업에 있으면 "윈터스쿨 안내만 게시 중"이라고 쓰지 않는다
+REGULAR_KEYWORDS = ["재수", "N수", "n수", "종합반", "정규반", "조기선발", "설명회"]
 LINK_SDN = "https://www.sdij.com/sdn/"
 
 
@@ -202,6 +205,21 @@ def popup_summary(state: dict) -> list[str]:
     return out
 
 
+def no_change_message(state: dict) -> str:
+    snaps = state.get("snapshots", {})
+    posted = list(snaps.get("popups", {}).get("lines", []))
+    for key in ("sdn_main_pc", "sdn_entrance_pc"):
+        for line in snaps.get(key, {}).get("lines", []):
+            if line.replace(" ", "") == "개인정보처리방침":  # 아래는 약관·방침 글이라 제외
+                break
+            posted.append(line)
+    only_winter = (any("윈터스쿨" in line for line in posted)
+                   and not any(k in line for line in posted for k in REGULAR_KEYWORDS))
+    if only_winter:
+        return "재수·N수 종합반 신규 공지/팝업 없음 (현재 윈터스쿨 안내만 게시 중)"
+    return "재수·N수 종합반 신규 공지/팝업 없음 (오늘 변경 없음)\n현재 팝업:\n" + "\n".join(popup_summary(state))
+
+
 # ───────────────────────── 실행 ─────────────────────────
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -253,10 +271,10 @@ def main() -> int:
 
     if first_run:
         notify("📡 시대인재 모집 감시를 시작했습니다.\n지금 떠 있는 팝업:\n"
-               + "\n".join(popup_summary(state)) + "\n5분마다 점검, 매일 오후 5시 보고")
+               + "\n".join(popup_summary(state)) + "\n10분마다 점검, 매일 오후 5시 30분 보고")
 
-    # 일일 보고 (오후 5시 이후 첫 실행 때 1회)
-    if args.daily or (now.hour >= DAILY_REPORT_HOUR and state.get("last_daily_report") != today):
+    # 일일 보고 (오후 5시 30분 이후 첫 실행 때 1회)
+    if args.daily or ((now.hour, now.minute) >= DAILY_REPORT_TIME and state.get("last_daily_report") != today):
         todays = [e for e in state["events"] if e["time"].startswith(today)]
         important = [e for e in todays if e["important"]]
         lines = [f"📋 시대인재 일일 보고 ({now.strftime('%m/%d')})",
@@ -267,8 +285,10 @@ def main() -> int:
             lines.append(f"· {e['time'][11:16]} {e['what']}")
         lines.append("현재 팝업:")
         lines += popup_summary(state)
+        if not todays and not errors:  # 변경 없음 → 한 줄로 짧게
+            lines = [no_change_message(state)]
         notify("\n".join(lines))
-        if not args.daily:  # 손으로 돌린 보고는 오후 5시 정기 보고를 대신하지 않음
+        if not args.daily:  # 손으로 돌린 보고는 오후 5시 30분 정기 보고를 대신하지 않음
             state["last_daily_report"] = today
 
     if errors:

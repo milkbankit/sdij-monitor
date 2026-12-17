@@ -1,7 +1,7 @@
 name: 시대인재 모집 감시
 
 # 작동 방식
-#  - 한 번 실행되면 약 5시간 반 동안 5분마다 점검(loop)하고,
+#  - 한 번 실행되면 약 5시간 반 동안 10분마다 점검(loop)하고,
 #    끝날 때 스스로 다음 실행을 이어 붙입니다 → 쉬지 않고 계속 감시.
 #  - GitHub 예약(schedule)은 예비용: 혹시 이어 붙이기가 끊겼을 때 다시 살립니다.
 #    (이미 돌고 있는 감시가 있으면 새 실행은 바로 끝납니다)
@@ -55,7 +55,7 @@ jobs:
           echo "이미 감시 중인 실행이 있어 종료합니다: $others"
           echo "run=no" >> "$GITHUB_OUTPUT"
 
-      - name: 5분마다 점검 (약 5시간 반)
+      - name: 10분마다 점검 (약 5시간 반)
         id: loop
         if: env.MODE == 'loop' && steps.guard.outputs.run == 'yes'
         run: |
@@ -75,12 +75,12 @@ jobs:
             python monitor.py || echo "⚠️ 점검 오류 (다음 회차에 다시 시도)"
             i=$((i+1))
             # 변경·알림이 있었거나 1시간마다 저장
-            if git diff --quiet -- state/state.json; then :; elif [ $((i % 12)) -eq 0 ] || \
+            if git diff --quiet -- state/state.json; then :; elif [ $((i % 6)) -eq 0 ] || \
                git diff -U0 -- state/state.json | grep -E '^[+-] ' | grep -vqE '"(n|date)":'; then
               save
             fi
             [ "$(date +%s)" -ge "$end" ] && break
-            sleep $(( 300 - $(date +%s) % 300 ))
+            sleep $(( 600 - $(date +%s) % 600 ))
           done
           save
 
