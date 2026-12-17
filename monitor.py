@@ -295,6 +295,10 @@ def main() -> int:
     print(f"[{now:%Y-%m-%d %H:%M}] 점검 {len(snaps)}개 성공, 실패 {len(errors)}개, 변경 {len(changed_keys)}개")
 
     rc = flush(outbox, args.dry_run)
+    if outbox and not args.dry_run and rc == 0:
+        # 임수연 님 전달용 예약 작업(매시 50분)이 읽는 기록. 최근 30건만 보관
+        state["sent"] = (state.get("sent", []) + [
+            {"time": now.isoformat(timespec="minutes"), "text": text} for text, _ in outbox])[-30:]
     if not args.dry_run and rc == 0:
         save_state(state)  # 알림을 보낸 뒤에만 저장 → 전송 실패 시 다음 회차에 다시 알림
     elif args.dry_run:
