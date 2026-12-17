@@ -172,9 +172,10 @@ def build_change_message(key: str, snap: dict, added: list[str], removed: list[s
     now = datetime.now(KST).strftime("%m/%d %H:%M")
     parts = [head, f"{snap['title']} ({now})"]
     if added:
-        parts.append("➕ " + "\n➕ ".join(a[:80] for a in added[:6]))
-        if len(added) > 6:
-            parts.append(f"…외 {len(added) - 6}줄 추가")
+        limit = 25 if important else 6  # 중요 변경은 지원 자격·접수 기간까지 담는다
+        parts.append("➕ " + "\n➕ ".join(a[:80] for a in added[:limit]))
+        if len(added) > limit:
+            parts.append(f"…외 {len(added) - limit}줄 추가")
     if removed:
         parts.append("➖ " + "\n➖ ".join(r[:80] for r in removed[:3]))
     parts.append(snap["url"])
