@@ -28,7 +28,7 @@ import notifier
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent
 STATE_FILE = ROOT / "state" / "state.json"
-DAILY_REPORT_TIME = (17, 30)  # 오후 5시 30분
+DAILY_REPORT_TIME = (17, 40)  # 오후 5시 40분
 
 API = "https://user-api.sdij.com/v1"
 IMG = "https://file.sdij.com/sdij/banner/"
@@ -247,8 +247,8 @@ def main() -> int:
     snaps, errors = collect()
 
     cnt = state.get("check_count", {})
-    if cnt.get("date") != today:
-        cnt = {"date": today, "n": 0}
+    if len(cnt.get("date", "")) <= 10:  # date = 지난 보고 시각. 보고 뒤부터 다음 보고까지 횟수를 센다
+        cnt = {"date": now.isoformat(timespec="minutes"), "n": 0}
     cnt["n"] += 1
     state["check_count"] = cnt
 
@@ -272,25 +272,23 @@ def main() -> int:
 
     if first_run:
         notify("📡 시대인재 모집 감시를 시작했습니다.\n지금 떠 있는 팝업:\n"
-               + "\n".join(popup_summary(state)) + "\n10분마다 점검, 매일 오후 5시 30분 보고")
+               + "\n".join(popup_summary(state)) + "\n10분마다 점검, 매일 오후 5시 40분 보고")
 
-    # 일일 보고 (오후 5시 30분 이후 첫 실행 때 1회)
+    # 일일 보고 (오후 5시 40분 이후 첫 실행 때 1회)
     if args.daily or ((now.hour, now.minute) >= DAILY_REPORT_TIME and state.get("last_daily_report") != today):
-        todays = [e for e in state["events"] if e["time"].startswith(today)]
-        important = [e for e in todays if e["important"]]
+        recent = [e for e in state["events"] if e["time"] >= cnt["date"]]
         lines = [f"📋 시대인재 일일 보고 ({now.strftime('%m/%d')})",
-                 f"오늘 변경: {len(todays)}건" + (f" (🚨중요 {len(important)}건)" if important else ""),
-                 f"오늘 점검 횟수: {state['check_count']['n']}회",
-                 "점검 상태: " + ("정상 ✅" if not errors else f"일부 실패 ⚠️ {', '.join(errors)}")]
-        for e in todays[-5:]:
-            lines.append(f"· {e['time'][11:16]} {e['what']}")
-        lines.append("현재 팝업:")
-        lines += popup_summary(state)
-        if not todays and not errors:  # 변경 없음 → 한 줄로 짧게
-            lines = [no_change_message(state)]
+                 "변경 여부: " + (f"있음 {len(recent)}건" if recent else "없음"),
+                 f"점검 횟수: {cnt['n']}회 "
+                 + ("(정상)" if not errors else f"(⚠️ 일부 실패: {', '.join(errors)})")]
+        if recent:
+            lines += [f"· {e['time'][5:16].replace('T', ' ')} {e['what']}" for e in recent[-5:]]
+        elif not errors:
+            lines.append(no_change_message(state))
         notify("\n".join(lines))
-        if not args.daily:  # 손으로 돌린 보고는 오후 5시 30분 정기 보고를 대신하지 않음
+        if not args.daily:  # 손으로 돌린 보고는 오후 5시 40분 정기 보고를 대신하지 않음
             state["last_daily_report"] = today
+            state["check_count"] = {"date": now.isoformat(timespec="minutes"), "n": 0}
 
     if errors:
         print("점검 실패 항목:", json.dumps(errors, ensure_ascii=False, indent=1))
