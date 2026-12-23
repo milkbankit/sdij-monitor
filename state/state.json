@@ -3506,10 +3506,10 @@
    ]
   }
  ],
- "last_daily_report": "2026-12-22",
+ "last_daily_report": "2026-12-23",
  "check_count": {
-  "date": "2026-12-22T17:40+09:00",
-  "n": 147
+  "date": "2026-12-23T17:40+09:00",
+  "n": 0
  },
  "sent": [
   {
@@ -3623,6 +3623,10 @@
   {
    "time": "2026-12-23T14:30+09:00",
    "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 모집요강 페이지(모바일) (12/23 14:30)\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] 위치 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 위치 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 위치 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\nhttps://sdn.sdij.com/"
+  },
+  {
+   "time": "2026-12-23T17:40+09:00",
+   "text": "📋 시대인재 일일 보고 (12/23)\n변경 여부: 있음 23건\n점검 횟수: 149회 (정상)\n· 12-23 14:20 재종 모집요강 페이지(모바일)\n· 12-23 14:20 재종 원서접수 페이지(PC)\n· 12-23 14:20 재종 원서접수 페이지(모바일)\n· 12-23 14:30 재종 모집요강 페이지(PC)\n· 12-23 14:30 재종 모집요강 페이지(모바일)"
   }
  ]
 }
