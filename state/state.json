@@ -3596,16 +3596,12 @@
    ]
   }
  ],
- "last_daily_report": "2026-12-24",
+ "last_daily_report": "2026-12-25",
  "check_count": {
-  "date": "2026-12-24T17:40+09:00",
-  "n": 142
+  "date": "2026-12-25T17:40+09:00",
+  "n": 0
  },
  "sent": [
-  {
-   "time": "2026-12-22T17:50+09:00",
-   "text": "🔔 시대인재 홈페이지 변경 감지\n재종 원서접수 페이지(모바일) (12/22 17:50)\n➕ 시대인재 N관 5층 데스크 (서울시 강남구 도곡로 505)\n➕ 시대인재 목동관 7층 데스크 (서울시 양천구 목동서로 225 예술인회관)\n➕ 02-539-2373\n➕ 02-2062-1237\n➕ 010-5092-2373\n➕ 010-4204-1237\n➖ 시대인재 H관 1층 데스크 (서울시 강남구 도곡로 453)\n➖ 시대인재 목동W관 5층 데스크 (서울시 양천구 오목로 284)\n➖ 02-3452-2373\nhttps://sdn.sdij.com/entrance"
-  },
   {
    "time": "2026-12-22T23:30+09:00",
    "text": "🚨 [중요] 재수종합반 관련 변경!\n팝업(PC·모바일) (12/22 23:30)\n➕ [재종 대치·목동] 2028 시대인재N 조기선발반 모집요강 | PC=popup_PC_7.png | 모바일=popup_M_8.png | 링크=ht\n➕ [재종 기숙] 2028 시대인재N 조기선발반 모집요강 | PC=popup_PC_7.png | 모바일=popup_M_8.png | 링크=https\n➖ [재종 대치·목동] 2027 시대인재N 윈터스쿨 모집요강 | PC=popup_PC_2.png | 모바일=popup_M_2.png | 링크=htt\n➖ [재종 기숙] 2027 시대인재N 윈터스쿨 모집요강 | PC=popup_PC_2.png | 모바일=popup_M_2.png | 링크=https:\nhttps://www.sdij.com/sdn/"
@@ -3721,6 +3717,10 @@
   {
    "time": "2026-12-24T22:50+09:00",
    "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 모집요강 페이지(모바일) (12/24 22:50)\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➖ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\nhttps://sdn.sdij.com/"
+  },
+  {
+   "time": "2026-12-25T17:40+09:00",
+   "text": "📋 시대인재 일일 보고 (12/25)\n변경 여부: 있음 6건\n점검 횟수: 148회 (⚠️ 일부 실패: popups, notices, menu, sdn_main_pc, sdn_main_mobile, sdn_entrance_pc, sdn_entrance_mobile)\n· 12-24 20:50 재종 모집요강 페이지(모바일)\n· 12-24 20:50 재종 원서접수 페이지(PC)\n· 12-24 20:50 재종 원서접수 페이지(모바일)\n· 12-24 22:50 재종 모집요강 페이지(PC)\n· 12-24 22:50 재종 모집요강 페이지(모바일)"
   }
  ]
 }
