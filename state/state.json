@@ -1409,7 +1409,7 @@
   "sdn_entrance_pc": {
    "title": "재종 원서접수 페이지(PC)",
    "url": "https://sdn.sdij.com/entrance",
-   "hash": "a4aac45951ad83f8d32b99ddaff8ab8530bc771900c3d8509979e3c3a17e9314",
+   "hash": "18c836d2943098d48fc2833911fcf9a403587e7344671627f616884c2833027a",
    "lines": [
     "대치 · 목동",
     "기숙",
@@ -1760,10 +1760,10 @@
     "국수영탐탐 5과목 중 3과목 합 9등급 이내",
     "(단, 과탐 과목 1개 이상 응시자는 등급합에 -1등급 반영)",
     "접수기간",
-    "1차: 12/22 (화) ~ 12/24 (목) PM 5:00",
-    "(합격자 발표 12/25 (금) PM 5:00 이후 개별통지)",
-    "2차: 12/24 (목) PM 5:00 ~ 12/26 (토) PM 5:00",
-    "(합격자 발표 12/27 (일) PM 5:00 이후 개별통지)",
+    "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
+    "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)",
+    "4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00",
+    "(합격자 발표 1/1 (금) PM 5:00 이후 개별통지)",
     "접수",
     "성적(과거 수능)선발",
     "※ 시대인재 자체변환점수 기준",
@@ -1796,10 +1796,10 @@
     "국수영탐탐 5과목 중 3과목 합 9등급 이내",
     "(단, 과탐 과목 1개 이상 응시자는 등급합에 -1등급 반영)",
     "접수기간",
-    "1차: 12/22 (화) ~ 12/24 (목) PM 5:00",
-    "(합격자 발표 12/25 (금) PM 5:00 이후 개별통지)",
-    "2차: 12/24 (목) PM 5:00 ~ 12/26 (토) PM 5:00",
-    "(합격자 발표 12/27 (일) PM 5:00 이후 개별통지)",
+    "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
+    "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)",
+    "4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00",
+    "(합격자 발표 1/1 (금) PM 5:00 이후 개별통지)",
     "접수",
     "유시험",
     "전형일시",
@@ -2283,7 +2283,7 @@
   "sdn_entrance_mobile": {
    "title": "재종 원서접수 페이지(모바일)",
    "url": "https://sdn.sdij.com/entrance",
-   "hash": "a4aac45951ad83f8d32b99ddaff8ab8530bc771900c3d8509979e3c3a17e9314",
+   "hash": "18c836d2943098d48fc2833911fcf9a403587e7344671627f616884c2833027a",
    "lines": [
     "대치 · 목동",
     "기숙",
@@ -2634,10 +2634,10 @@
     "국수영탐탐 5과목 중 3과목 합 9등급 이내",
     "(단, 과탐 과목 1개 이상 응시자는 등급합에 -1등급 반영)",
     "접수기간",
-    "1차: 12/22 (화) ~ 12/24 (목) PM 5:00",
-    "(합격자 발표 12/25 (금) PM 5:00 이후 개별통지)",
-    "2차: 12/24 (목) PM 5:00 ~ 12/26 (토) PM 5:00",
-    "(합격자 발표 12/27 (일) PM 5:00 이후 개별통지)",
+    "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
+    "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)",
+    "4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00",
+    "(합격자 발표 1/1 (금) PM 5:00 이후 개별통지)",
     "접수",
     "성적(과거 수능)선발",
     "※ 시대인재 자체변환점수 기준",
@@ -2670,10 +2670,10 @@
     "국수영탐탐 5과목 중 3과목 합 9등급 이내",
     "(단, 과탐 과목 1개 이상 응시자는 등급합에 -1등급 반영)",
     "접수기간",
-    "1차: 12/22 (화) ~ 12/24 (목) PM 5:00",
-    "(합격자 발표 12/25 (금) PM 5:00 이후 개별통지)",
-    "2차: 12/24 (목) PM 5:00 ~ 12/26 (토) PM 5:00",
-    "(합격자 발표 12/27 (일) PM 5:00 이후 개별통지)",
+    "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
+    "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)",
+    "4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00",
+    "(합격자 발표 1/1 (금) PM 5:00 이후 개별통지)",
     "접수",
     "유시험",
     "전형일시",
@@ -3660,22 +3660,44 @@
     "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
     "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)"
    ]
+  },
+  {
+   "time": "2026-12-29T11:00+09:00",
+   "what": "재종 원서접수 페이지(PC)",
+   "important": false,
+   "added": [
+    "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
+    "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)",
+    "4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00",
+    "(합격자 발표 1/1 (금) PM 5:00 이후 개별통지)",
+    "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
+    "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)",
+    "4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00",
+    "(합격자 발표 1/1 (금) PM 5:00 이후 개별통지)"
+   ]
+  },
+  {
+   "time": "2026-12-29T11:00+09:00",
+   "what": "재종 원서접수 페이지(모바일)",
+   "important": false,
+   "added": [
+    "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
+    "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)",
+    "4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00",
+    "(합격자 발표 1/1 (금) PM 5:00 이후 개별통지)",
+    "3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00",
+    "(합격자 발표 12/30 (수) PM 5:00 이후 개별통지)",
+    "4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00",
+    "(합격자 발표 1/1 (금) PM 5:00 이후 개별통지)"
+   ]
   }
  ],
  "last_daily_report": "2026-12-28",
  "check_count": {
   "date": "2026-12-28T17:40+09:00",
-  "n": 106
+  "n": 107
  },
  "sent": [
-  {
-   "time": "2026-12-22T23:50+09:00",
-   "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 모집요강 페이지(PC) (12/22 23:50)\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\nhttps://sdn.sdij.com/"
-  },
-  {
-   "time": "2026-12-22T23:50+09:00",
-   "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 모집요강 페이지(모바일) (12/22 23:50)\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\nhttps://sdn.sdij.com/"
-  },
   {
    "time": "2026-12-23T00:00+09:00",
    "text": "🔔 시대인재 홈페이지 변경 감지\n재종 원서접수 페이지(PC) (12/23 00:00)\n➕ [경기] 세마고 / 한민고 / 화성고\n➕ [충북] 교원대부고 / 세광고 / 청원고(청주)\n➕ [경기] 세마고 / 한민고 / 화성고\n➕ [충북] 교원대부고 / 세광고 / 청원고(청주)\n➕ * 시대인재 목동권 광역 우수지정고\n➕ - 양천구·강서구 소재 고등학교\n…외 4줄 추가\n➖ [경기] 한민고 / 세마고\n➖ [충북] 세광고 / 청원고(청주) / 교원대부고\n➖ [경기] 한민고 / 세마고\nhttps://sdn.sdij.com/entrance"
@@ -3787,6 +3809,14 @@
   {
    "time": "2026-12-29T10:50+09:00",
    "text": "🔔 시대인재 홈페이지 변경 감지\n재종 원서접수 페이지(모바일) (12/29 10:50)\n➕ 3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00\n➕ (합격자 발표 12/30 (수) PM 5:00 이후 개별통지)\n➕ 4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00\n➕ (합격자 발표 1/1 (금) PM 5:00 이후 개별통지)\n➕ 3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00\n➕ (합격자 발표 12/30 (수) PM 5:00 이후 개별통지)\n…외 10줄 추가\n➖ 1차: 12/22 (화) ~ 12/24 (목) PM 5:00\n➖ (합격자 발표 12/25 (금) PM 5:00 이후 개별통지)\n➖ 2차: 12/24 (목) PM 5:00 ~ 12/26 (토) PM 5:00\nhttps://sdn.sdij.com/entrance"
+  },
+  {
+   "time": "2026-12-29T11:00+09:00",
+   "text": "🔔 시대인재 홈페이지 변경 감지\n재종 원서접수 페이지(PC) (12/29 11:00)\n➕ 3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00\n➕ (합격자 발표 12/30 (수) PM 5:00 이후 개별통지)\n➕ 4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00\n➕ (합격자 발표 1/1 (금) PM 5:00 이후 개별통지)\n➕ 3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00\n➕ (합격자 발표 12/30 (수) PM 5:00 이후 개별통지)\n…외 2줄 추가\n➖ 1차: 12/22 (화) ~ 12/24 (목) PM 5:00\n➖ (합격자 발표 12/25 (금) PM 5:00 이후 개별통지)\n➖ 2차: 12/24 (목) PM 5:00 ~ 12/26 (토) PM 5:00\nhttps://sdn.sdij.com/entrance"
+  },
+  {
+   "time": "2026-12-29T11:00+09:00",
+   "text": "🔔 시대인재 홈페이지 변경 감지\n재종 원서접수 페이지(모바일) (12/29 11:00)\n➕ 3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00\n➕ (합격자 발표 12/30 (수) PM 5:00 이후 개별통지)\n➕ 4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00\n➕ (합격자 발표 1/1 (금) PM 5:00 이후 개별통지)\n➕ 3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00\n➕ (합격자 발표 12/30 (수) PM 5:00 이후 개별통지)\n…외 2줄 추가\n➖ 1차: 12/22 (화) ~ 12/24 (목) PM 5:00\n➖ (합격자 발표 12/25 (금) PM 5:00 이후 개별통지)\n➖ 2차: 12/24 (목) PM 5:00 ~ 12/26 (토) PM 5:00\nhttps://sdn.sdij.com/entrance"
   }
  ]
 }
