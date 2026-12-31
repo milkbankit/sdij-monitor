@@ -1409,7 +1409,7 @@
   "sdn_entrance_pc": {
    "title": "재종 원서접수 페이지(PC)",
    "url": "https://sdn.sdij.com/entrance",
-   "hash": "7ffc6c601e634e1ea677e45baaaa81066af61411296d20c4627bfe4861304b79",
+   "hash": "1b83a8e98e53b7b9758ac89c707e5b31e5c190bf4aca28f16fa569cd06c719db",
    "lines": [
     "대치 · 목동",
     "기숙",
@@ -1535,6 +1535,7 @@
     "12/22(화) ~ 12/31(목) PM 10:00",
     "(합격자 발표 1/3(일) 이후 개별통지)",
     "접수",
+    "마감",
     "특별전형",
     "지원대상",
     "대학교 재학생/졸업생",
@@ -1670,6 +1671,7 @@
     "12/21(월) ~ 12/31(목) PM 10:00",
     "(합격자 발표 1/3(일) 이후 개별통지)",
     "접수",
+    "마감",
     "특별전형",
     "지원대상",
     "대학교 재학생/졸업생",
@@ -1806,6 +1808,7 @@
     "12/22 (화) ~ 12/31 (목) PM 10:00",
     "(합격자 발표 1/3(일) 이후 개별통지)",
     "접수",
+    "마감",
     "특별전형",
     "지원대상",
     "대학교 재학생/졸업생",
@@ -2277,7 +2280,7 @@
   "sdn_entrance_mobile": {
    "title": "재종 원서접수 페이지(모바일)",
    "url": "https://sdn.sdij.com/entrance",
-   "hash": "7ffc6c601e634e1ea677e45baaaa81066af61411296d20c4627bfe4861304b79",
+   "hash": "1b83a8e98e53b7b9758ac89c707e5b31e5c190bf4aca28f16fa569cd06c719db",
    "lines": [
     "대치 · 목동",
     "기숙",
@@ -2403,6 +2406,7 @@
     "12/22(화) ~ 12/31(목) PM 10:00",
     "(합격자 발표 1/3(일) 이후 개별통지)",
     "접수",
+    "마감",
     "특별전형",
     "지원대상",
     "대학교 재학생/졸업생",
@@ -2538,6 +2542,7 @@
     "12/21(월) ~ 12/31(목) PM 10:00",
     "(합격자 발표 1/3(일) 이후 개별통지)",
     "접수",
+    "마감",
     "특별전형",
     "지원대상",
     "대학교 재학생/졸업생",
@@ -2674,6 +2679,7 @@
     "12/22 (화) ~ 12/31 (목) PM 10:00",
     "(합격자 발표 1/3(일) 이후 개별통지)",
     "접수",
+    "마감",
     "특별전형",
     "지원대상",
     "대학교 재학생/졸업생",
@@ -3794,22 +3800,34 @@
     "대기접수",
     "대기접수"
    ]
+  },
+  {
+   "time": "2026-12-31T22:00+09:00",
+   "what": "재종 원서접수 페이지(PC)",
+   "important": false,
+   "added": [
+    "마감",
+    "마감",
+    "마감"
+   ]
+  },
+  {
+   "time": "2026-12-31T22:00+09:00",
+   "what": "재종 원서접수 페이지(모바일)",
+   "important": false,
+   "added": [
+    "마감",
+    "마감",
+    "마감"
+   ]
   }
  ],
  "last_daily_report": "2026-12-31",
  "check_count": {
   "date": "2026-12-31T17:40+09:00",
-  "n": 23
+  "n": 27
  },
  "sent": [
-  {
-   "time": "2026-12-24T17:40+09:00",
-   "text": "📋 시대인재 일일 보고 (12/24)\n변경 여부: 없음\n점검 횟수: 148회 (⚠️ 일부 실패: popups, notices, menu, sdn_main_pc, sdn_main_mobile, sdn_entrance_pc, sdn_entrance_mobile)"
-  },
-  {
-   "time": "2026-12-24T20:50+09:00",
-   "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 모집요강 페이지(PC) (12/24 20:50)\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/202\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/202\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/202\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n…외 32줄 추가\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\nhttps://sdn.sdij.com/"
-  },
   {
    "time": "2026-12-24T20:50+09:00",
    "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 모집요강 페이지(모바일) (12/24 20:50)\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/202\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/202\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/202\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/20\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261224/2\n…외 32줄 추가\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\nhttps://sdn.sdij.com/"
@@ -3921,6 +3939,14 @@
   {
    "time": "2026-12-31T19:50+09:00",
    "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 원서접수 페이지(모바일) (12/31 19:50)\n➕ 대기접수\n➕ 대기접수\n➕ 대기접수\n➕ 대기접수\n➖ 마감\n➖ 마감\n➖ 마감\nhttps://sdn.sdij.com/entrance"
+  },
+  {
+   "time": "2026-12-31T22:00+09:00",
+   "text": "🔔 시대인재 홈페이지 변경 감지\n재종 원서접수 페이지(PC) (12/31 22:00)\n➕ 마감\n➕ 마감\n➕ 마감\nhttps://sdn.sdij.com/entrance"
+  },
+  {
+   "time": "2026-12-31T22:00+09:00",
+   "text": "🔔 시대인재 홈페이지 변경 감지\n재종 원서접수 페이지(모바일) (12/31 22:00)\n➕ 마감\n➕ 마감\n➕ 마감\nhttps://sdn.sdij.com/entrance"
   }
  ]
 }
