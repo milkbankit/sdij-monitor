@@ -1409,7 +1409,7 @@
   "sdn_entrance_pc": {
    "title": "재종 원서접수 페이지(PC)",
    "url": "https://sdn.sdij.com/entrance",
-   "hash": "e4555ef3c4a8caad89c94f927e6dd9bd174e5a536f21cf144c96afee2e006542",
+   "hash": "7ffc6c601e634e1ea677e45baaaa81066af61411296d20c4627bfe4861304b79",
    "lines": [
     "대치 · 목동",
     "기숙",
@@ -1581,7 +1581,7 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
+    "대기접수",
     "예비고1 (현 중3) 윈터스쿨",
     "지원조건",
     "[내신 성적표]",
@@ -1591,7 +1591,7 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
+    "대기접수",
     "무시험",
     "우선선발",
     "기준",
@@ -1720,7 +1720,6 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
     "예비고1 (현 중3) 윈터스쿨",
     "지원조건",
     "[내신 성적표]",
@@ -1730,7 +1729,6 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
     "무시험",
     "우선선발",
     "기준",
@@ -1855,7 +1853,7 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
+    "대기접수",
     "예비고2 (현 고1) 윈터스쿨",
     "지원조건",
     "[모의고사 성적표]",
@@ -1870,7 +1868,7 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
+    "대기접수",
     "접수내역 조회",
     "이름",
     "휴대폰번호",
@@ -2279,7 +2277,7 @@
   "sdn_entrance_mobile": {
    "title": "재종 원서접수 페이지(모바일)",
    "url": "https://sdn.sdij.com/entrance",
-   "hash": "e4555ef3c4a8caad89c94f927e6dd9bd174e5a536f21cf144c96afee2e006542",
+   "hash": "7ffc6c601e634e1ea677e45baaaa81066af61411296d20c4627bfe4861304b79",
    "lines": [
     "대치 · 목동",
     "기숙",
@@ -2451,7 +2449,7 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
+    "대기접수",
     "예비고1 (현 중3) 윈터스쿨",
     "지원조건",
     "[내신 성적표]",
@@ -2461,7 +2459,7 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
+    "대기접수",
     "무시험",
     "우선선발",
     "기준",
@@ -2590,7 +2588,6 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
     "예비고1 (현 중3) 윈터스쿨",
     "지원조건",
     "[내신 성적표]",
@@ -2600,7 +2597,6 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
     "무시험",
     "우선선발",
     "기준",
@@ -2725,7 +2721,7 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
+    "대기접수",
     "예비고2 (현 고1) 윈터스쿨",
     "지원조건",
     "[모의고사 성적표]",
@@ -2740,7 +2736,7 @@
     "11/10 (화) PM 7:00 – 선착순 마감시까지",
     "(마감 이후에는 대기자 접수 가능)",
     "접수",
-    "마감",
+    "대기접수",
     "접수내역 조회",
     "이름",
     "휴대폰번호",
@@ -3776,22 +3772,36 @@
     "12/31 (목) PM 5:00 ~",
     "(합격자 발표 접수 후 개별 안내)"
    ]
+  },
+  {
+   "time": "2026-12-31T19:50+09:00",
+   "what": "재종 원서접수 페이지(PC)",
+   "important": true,
+   "added": [
+    "대기접수",
+    "대기접수",
+    "대기접수",
+    "대기접수"
+   ]
+  },
+  {
+   "time": "2026-12-31T19:50+09:00",
+   "what": "재종 원서접수 페이지(모바일)",
+   "important": true,
+   "added": [
+    "대기접수",
+    "대기접수",
+    "대기접수",
+    "대기접수"
+   ]
   }
  ],
  "last_daily_report": "2026-12-31",
  "check_count": {
   "date": "2026-12-31T17:40+09:00",
-  "n": 11
+  "n": 14
  },
  "sent": [
-  {
-   "time": "2026-12-23T14:30+09:00",
-   "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 모집요강 페이지(모바일) (12/23 14:30)\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 커리큘럼 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/2\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 실적 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] 시스템 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] FAQ https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/20\n➕ [이미지] 위치 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 위치 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➕ [이미지] 위치 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261223/202\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\n➖ [이미지] 모집전형 https://sdn-file.hiconsysvc.com/app/upload/prod/ENROLL_IMG/20261222/2\nhttps://sdn.sdij.com/"
-  },
-  {
-   "time": "2026-12-23T17:40+09:00",
-   "text": "📋 시대인재 일일 보고 (12/23)\n변경 여부: 있음 23건\n점검 횟수: 149회 (정상)\n· 12-23 14:20 재종 모집요강 페이지(모바일)\n· 12-23 14:20 재종 원서접수 페이지(PC)\n· 12-23 14:20 재종 원서접수 페이지(모바일)\n· 12-23 14:30 재종 모집요강 페이지(PC)\n· 12-23 14:30 재종 모집요강 페이지(모바일)"
-  },
   {
    "time": "2026-12-24T17:40+09:00",
    "text": "📋 시대인재 일일 보고 (12/24)\n변경 여부: 없음\n점검 횟수: 148회 (⚠️ 일부 실패: popups, notices, menu, sdn_main_pc, sdn_main_mobile, sdn_entrance_pc, sdn_entrance_mobile)"
@@ -3903,6 +3913,14 @@
   {
    "time": "2026-12-31T18:40+09:00",
    "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 원서접수 페이지(모바일) (12/31 18:40)\n➕ 대기자 접수\n➕ 12/31 (목) PM 5:00 ~\n➕ (합격자 발표 접수 후 개별 안내)\n➕ 대기자 접수\n➕ 12/31 (목) PM 5:00 ~\n➕ (합격자 발표 접수 후 개별 안내)\n➕ 대기자 접수\n➕ 12/31 (목) PM 5:00 ~\n➕ (합격자 발표 접수 후 개별 안내)\n➖ 3차: 12/26 (토) PM 5:00 ~ 12/29 (화) PM 5:00\n➖ (합격자 발표 12/30 (수) PM 5:00 이후 개별통지)\n➖ 4차: 12/29 (화) PM 5:00 ~ 12/31 (목) PM 5:00\nhttps://sdn.sdij.com/entrance"
+  },
+  {
+   "time": "2026-12-31T19:50+09:00",
+   "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 원서접수 페이지(PC) (12/31 19:50)\n➕ 대기접수\n➕ 대기접수\n➕ 대기접수\n➕ 대기접수\n➖ 마감\n➖ 마감\n➖ 마감\nhttps://sdn.sdij.com/entrance"
+  },
+  {
+   "time": "2026-12-31T19:50+09:00",
+   "text": "🚨 [중요] 재수종합반 관련 변경!\n재종 원서접수 페이지(모바일) (12/31 19:50)\n➕ 대기접수\n➕ 대기접수\n➕ 대기접수\n➕ 대기접수\n➖ 마감\n➖ 마감\n➖ 마감\nhttps://sdn.sdij.com/entrance"
   }
  ]
 }
